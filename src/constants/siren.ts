@@ -1,0 +1,1 @@
+export const SIREN_SCORE_THRESHOLD = 45

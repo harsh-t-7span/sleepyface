@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-white font-sans text-zinc-900 antialiased;
+  }
+
+  #app {
+    @apply min-h-screen;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .panel {
+    @apply border border-zinc-200 bg-white;
+  }
+
+  .panel-pad {
+    @apply p-4;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-sm bg-zinc-900 px-3 py-2 text-sm
+      text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-zinc-900 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-sm border border-zinc-300 bg-white
+      px-3 py-2 text-sm text-zinc-900 hover:border-zinc-900
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-sm border border-zinc-300 bg-white
+      px-3 py-2 text-sm text-zinc-900 hover:border-zinc-900
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm text-zinc-600;
+  }
+
+  .field-input {
+    @apply w-full rounded-sm border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900
+      outline-none focus:border-zinc-900;
+  }
+
+  .kicker {
+    @apply text-sm text-zinc-500;
+  }
+
+  .muted {
+    @apply text-sm text-zinc-500;
+  }
+
+  .metric-value {
+    @apply text-xl font-medium text-zinc-900;
+  }
+}
+
+.page-enter-active,
+.page-leave-active,
+.fade-enter-active,
+.fade-leave-active,
+.list-move,
+.list-enter-active,
+.list-leave-active {
+  transition: opacity 120ms ease;
+}
+
+.page-enter-from,
+.page-leave-to,
+.fade-enter-from,
+.fade-leave-to,
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+}
+
+.list-leave-active {
+  position: absolute;
+}
